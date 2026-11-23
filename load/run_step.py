@@ -3,6 +3,7 @@
 import argparse
 import fcntl
 import json
+import math
 import os
 import subprocess
 import threading
@@ -118,6 +119,7 @@ def run_k6(args, directory, metadata):
         "run", "--rm", "-T", "--no-deps", "--user", f"{os.getuid()}:{os.getgid()}",
         "-v", f"{directory}:/run-data",
         "-e", f"MODE={args.mode}", "-e", f"RATE={args.rate}", "-e", f"SECONDS_PER_STEP={args.seconds}",
+        "-e", f"TIME_UNIT_SECONDS={args.time_unit_seconds}",
     ]
     if args.vus:
         command += ["-e", f"VUS={args.vus}"]
@@ -159,9 +161,10 @@ def run_stage(args, results):
             compose(*PSQL, stdin=query, stdout=output)
     wait_until_idle(app, db)
     metadata = {
-        "project": PROJECT, "mode": args.mode, "offered_rps": args.rate if args.mode != "smoke" else None,
+        "project": PROJECT, "mode": args.mode, "offered_rps": args.rate / args.time_unit_seconds if args.mode != "smoke" else None,
+        "arrival_rate": args.rate, "time_unit_seconds": args.time_unit_seconds,
         "duration_seconds": args.seconds if args.mode != "smoke" else None,
-        "configured_vus": 1 if args.mode == "smoke" else (args.vus or max(20, args.rate * 8)),
+        "configured_vus": 1 if args.mode == "smoke" else (args.vus or max(20, math.ceil(args.rate / args.time_unit_seconds * 8))),
         "profile_seconds": args.profile,
         "code_head": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
         "git_dirty": bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT, text=True)),
@@ -194,14 +197,15 @@ def main():
     parser.add_argument("mode", choices=("smoke", "mixed", "heavy"))
     parser.add_argument("name", help="New directory name under load/results")
     parser.add_argument("--rate", type=int, default=1)
+    parser.add_argument("--time-unit-seconds", type=int, default=1, help="Interval for --rate requests")
     parser.add_argument("--seconds", type=int, default=30)
     parser.add_argument("--vus", type=int)
     parser.add_argument("--profile", type=int, help="Seconds of py-spy recording during the heavy stage")
     args = parser.parse_args()
     if not args.name or any(char not in "abcdefghijklmnopqrstuvwxyz0123456789-_" for char in args.name):
         parser.error("name must contain only lowercase Latin letters, digits, hyphens and underscores")
-    if args.rate < 1 or args.seconds < 1 or (args.vus is not None and args.vus < 1):
-        parser.error("rate, seconds and vus must be positive")
+    if args.rate < 1 or args.time_unit_seconds < 1 or args.seconds < 1 or (args.vus is not None and args.vus < 1):
+        parser.error("rate, time-unit-seconds, seconds and vus must be positive")
     if args.profile is not None and (args.mode != "heavy" or not 10 <= args.profile <= args.seconds - 10):
         parser.error("profiling is available only in heavy mode and needs 10 s plus 10 s for startup")
     results = LOAD / "results"

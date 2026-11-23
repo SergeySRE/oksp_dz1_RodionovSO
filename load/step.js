@@ -6,8 +6,9 @@ import { Counter, Rate } from 'k6/metrics';
 const base = 'http://app:8080/api';
 const mode = __ENV.MODE || 'mixed';
 const rate = Number(__ENV.RATE || 1);
+const unitSeconds = Number(__ENV.TIME_UNIT_SECONDS || 1);
 const seconds = Number(__ENV.SECONDS_PER_STEP || 30);
-const vus = Number(__ENV.VUS || Math.max(20, rate * 8));
+const vus = Number(__ENV.VUS || Math.max(20, Math.ceil(rate / unitSeconds * 8)));
 const fixtures = mode === 'heavy' ? null : JSON.parse(open('/run-data/fixtures.json'));
 const phase = { phase: 'load' };
 const operationErrors = new Rate('operation_errors');
@@ -30,11 +31,11 @@ const profile = [
 const operations = profile.flatMap(([name, weight]) => Array(weight).fill(name));
 
 if (!['smoke', 'mixed', 'heavy'].includes(mode) ||
-    ![rate, seconds, vus].every(value => Number.isSafeInteger(value) && value > 0)) {
-    throw new Error('Use MODE=smoke, mixed or heavy and positive integers for RATE, SECONDS_PER_STEP and VUS');
+    ![rate, unitSeconds, seconds, vus].every(value => Number.isSafeInteger(value) && value > 0)) {
+    throw new Error('Use MODE=smoke, mixed or heavy and positive integers for RATE, TIME_UNIT_SECONDS, SECONDS_PER_STEP and VUS');
 }
 if (fixtures && (!Array.isArray(fixtures.slots) || !Array.isArray(fixtures.bookings) ||
-    Math.min(fixtures.slots.length, fixtures.bookings.length) < (mode === 'smoke' ? 9 : rate * seconds))) {
+    Math.min(fixtures.slots.length, fixtures.bookings.length) < (mode === 'smoke' ? 9 : Math.ceil(rate * seconds / unitSeconds)))) {
     throw new Error('Not enough prepared IDs for the requested stage');
 }
 
@@ -43,7 +44,7 @@ export const options = {
         [mode]: mode === 'smoke'
             ? { executor: 'shared-iterations', vus: 1, iterations: 9, maxDuration: '2m' }
             : {
-                executor: 'constant-arrival-rate', rate, timeUnit: '1s',
+                executor: 'constant-arrival-rate', rate, timeUnit: String(unitSeconds) + "s",
                 duration: `${seconds}s`, preAllocatedVUs: vus, maxVUs: vus, gracefulStop: '35s',
             },
     },
@@ -65,7 +66,7 @@ export function setup() {
     if (response.status !== 200 || !cookies || !cookies[0].value) {
         throw new Error(`Login failed, HTTP ${response.status}`);
     }
-    console.log(`sergey_rodionov | WORKING | ${mode} | ${rate} req/s | ${seconds}s | VUs ${mode === 'smoke' ? 1 : vus}`);
+    console.log(`sergey_rodionov | WORKING | ${mode} | ${rate / unitSeconds} req/s | ${seconds}s | VUs ${mode === 'smoke' ? 1 : vus}`);
     return { cookie: cookies[0].value };
 }
 
