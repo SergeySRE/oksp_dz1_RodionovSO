@@ -1,0 +1,37 @@
+ Container sergey_rodionov_dz2-k6-run-c97ecda6125d Creating 
+ Container sergey_rodionov_dz2-k6-run-c97ecda6125d Created 
+time="2026-11-23T16:46:47Z" level=info msg="sergey_rodionov | WORKING | mixed | 0.5 req/s | 240s | VUs 20" source=console
+
+     ✓ appointment_detail
+     ✓ appointment_cancel
+     ✓ appointments_list
+     ✓ specialists
+     ✓ free_slots
+     ✓ appointment_create
+     ✓ services
+     ✓ summary
+
+     checks.........................: 100.00% 120 out of 120
+     data_received..................: 799 kB  3.3 kB/s
+     data_sent......................: 26 kB   107 B/s
+     http_req_blocked...............: count=121 med=336.8µs  p(95)=604.6µs  max=2.22ms 
+     http_req_connecting............: count=121 med=240.6µs  p(95)=434.1µs  max=2.09ms 
+     http_req_duration..............: count=121 med=185.98ms p(95)=514.73ms max=2.25s  
+       { expected_response:true }...: count=121 med=185.98ms p(95)=514.73ms max=2.25s  
+     ✗ { phase:load }...............: count=120 med=186.07ms p(95)=516.3ms  max=2.25s  
+     http_req_failed................: 0.00%   0 out of 121
+     ✓ { phase:load }...............: 0.00%   0 out of 120
+     http_req_receiving.............: count=121 med=140.8µs  p(95)=251.2µs  max=611.5µs
+     http_req_sending...............: count=121 med=77.7µs   p(95)=195.8µs  max=347µs  
+     http_req_tls_handshaking.......: count=121 med=0s       p(95)=0s       max=0s     
+     http_req_waiting...............: count=121 med=185.8ms  p(95)=514.51ms max=2.25s  
+     http_reqs......................: 121     0.503851/s
+     iteration_duration.............: count=120 med=187.15ms p(95)=517.43ms max=2.25s  
+     iterations.....................: 120     0.499687/s
+     load_window_start..............: 1       0.004164/s
+   ✓ operation_errors...............: 0.00%   0 out of 120
+     vus............................: 0       min=0          max=1 
+     vus_max........................: 20      min=20         max=20
+
+time="2026-11-23T16:50:48Z" level=error msg="thresholds on metrics 'http_req_duration{phase:load}' have been crossed"
+

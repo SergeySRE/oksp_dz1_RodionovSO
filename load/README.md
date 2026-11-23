@@ -49,3 +49,14 @@ python3 load/show_step.py load/results/<имя>
 ```bash
 python3 load/show_step.py load/evidence/2026-11-16/dz2-mixed-1-a
 ```
+
+### Дополнительные ступени смешанного профиля
+
+Дробная частота задаётся как число запросов за интервал. Например, для 0,5 запроса/с используется один запрос каждые две секунды.
+
+`_`_`bash
+python3 load/run_step.py mixed mixed-half --rate 1 --time-unit-seconds 2 --seconds 240 --vus 20
+python3 load/run_step.py mixed mixed-quarter --rate 1 --time-unit-seconds 4 --seconds 480 --vus 20
+`_`_`
+
+[Исходные файлы дополнительных ступеней от 23.11.2026](evidence/2026-11-23/README.md).
