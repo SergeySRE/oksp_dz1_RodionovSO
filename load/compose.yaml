@@ -24,6 +24,8 @@ services:
       SESSION_HTTPS_ONLY: "false"
       DEMO_LOGIN: demo
       DEMO_PASSWORD: demo
+      SCHEDULE_CACHE_ENABLED: "${DZ_CACHE_ENABLED:-false}"
+      SCHEDULE_CACHE_INSPECT: "${DZ_CACHE_INSPECT:-false}"
     depends_on:
       db:
         condition: service_healthy

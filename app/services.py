@@ -6,7 +6,9 @@ from fastapi import HTTPException
 from sqlalchemy import extract, func, select
 from sqlalchemy.orm import Session, aliased
 
+from app.config import settings
 from app.models import Appointment, Service, Slot, Specialist, User
+from app.schedule_cache import ScheduleKey, schedule_cache
 from app.schemas import AppointmentFilters, BookingInput, validate_dates
 
 MOSCOW = ZoneInfo("Europe/Moscow")
@@ -60,6 +62,15 @@ def slot_data(slot, specialist, service):
 
 
 def free_slots(db, service_id, date_from, date_to, specialist_id=None, page=1, size=20):
+    if not settings.schedule_cache_enabled:
+        return query_free_slots(db, service_id, date_from, date_to, specialist_id, page, size)
+    key = ScheduleKey(service_id, specialist_id, date_from, date_to, page, size)
+    return schedule_cache.read(
+        key, lambda: query_free_slots(db, service_id, date_from, date_to, specialist_id, page, size)
+    )
+
+
+def query_free_slots(db, service_id, date_from, date_to, specialist_id, page, size):
     if db.get(Service, service_id) is None:
         raise HTTPException(404, "Услуга не найдена")
     if specialist_id and db.get(Specialist, specialist_id) is None:
@@ -162,10 +173,12 @@ def create_appointment(db: Session, data: BookingInput, user_id: int):
         db.add(appointment)
         db.flush()
         appointment_id = appointment.id
+        specialist_id = slot.specialist_id
         db.commit()
     except Exception:
         db.rollback()
         raise
+    schedule_cache.invalidate(specialist_id)
     return appointment_detail(db, appointment_id)
 
 
@@ -174,15 +187,19 @@ def cancel_appointment(db: Session, appointment_id: int):
         appointment = db.get(Appointment, appointment_id)
         if appointment is None:
             raise HTTPException(404, "Запись не найдена")
-        db.scalar(select(Slot).where(Slot.id == appointment.slot_id).with_for_update())
+        slot = db.scalar(select(Slot).where(Slot.id == appointment.slot_id).with_for_update())
         db.refresh(appointment)
-        if appointment.status != "cancelled":
+        changed = appointment.status != "cancelled"
+        if changed:
             appointment.status = "cancelled"
             appointment.cancelled_at = datetime.now(timezone.utc)
+        specialist_id = slot.specialist_id
         db.commit()
     except Exception:
         db.rollback()
         raise
+    if changed:
+        schedule_cache.invalidate(specialist_id)
     return appointment_detail(db, appointment_id)
 
 

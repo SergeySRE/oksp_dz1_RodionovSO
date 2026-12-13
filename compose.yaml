@@ -24,6 +24,7 @@ services:
       SESSION_HTTPS_ONLY: ${SESSION_HTTPS_ONLY:-false}
       DEMO_LOGIN: ${DEMO_LOGIN:-demo}
       DEMO_PASSWORD: ${DEMO_PASSWORD:-demo}
+      SCHEDULE_CACHE_ENABLED: "${SCHEDULE_CACHE_ENABLED:-true}"
     ports:
       - "127.0.0.1:${APP_PORT:-8080}:8080"
     volumes:

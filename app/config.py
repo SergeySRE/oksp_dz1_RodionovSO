@@ -14,6 +14,8 @@ class Settings:
     https_only: bool = os.getenv("SESSION_HTTPS_ONLY", "false").lower() == "true"
     demo_login: str = os.getenv("DEMO_LOGIN", "demo")
     demo_password: str = os.getenv("DEMO_PASSWORD", "demo")
+    schedule_cache_enabled: bool = os.getenv("SCHEDULE_CACHE_ENABLED", "false").lower() == "true"
+    schedule_cache_inspect: bool = os.getenv("SCHEDULE_CACHE_INSPECT", "false").lower() == "true"
 
 
 settings = Settings()

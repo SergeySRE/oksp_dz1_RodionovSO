@@ -7,8 +7,10 @@ from sqlalchemy.orm import Session
 
 from app import services
 from app.auth import current_user, verify_password
+from app.config import settings
 from app.db import get_db
 from app.models import User
+from app.schedule_cache import schedule_cache
 from app.schemas import AppointmentFilters, BookingInput, LoginInput
 
 router = APIRouter(prefix="/api")
@@ -49,6 +51,17 @@ def get_slots(db: DB, user: Operator,
               specialist_id: Annotated[int | None, Query(gt=0)] = None,
               page: Annotated[int, Query(ge=1)] = 1, size: Annotated[int, Query(ge=1, le=100)] = 20):
     return services.free_slots(db, service_id, date_from, date_to, specialist_id, page, size)
+
+
+if settings.schedule_cache_inspect:
+    @router.get("/_schedule-cache", include_in_schema=False)
+    def inspect_schedule_cache(user: Operator):
+        return {"enabled": settings.schedule_cache_enabled, "entries": schedule_cache.snapshot()}
+
+    @router.post("/_schedule-cache/reset", status_code=204, include_in_schema=False)
+    def reset_schedule_cache(user: Operator):
+        schedule_cache.clear()
+        return Response(status_code=204)
 
 
 @router.get("/appointments")

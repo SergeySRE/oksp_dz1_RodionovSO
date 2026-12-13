@@ -12,6 +12,31 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
+# Executed in the app container so the diagnostic endpoint stays private.
+RESET_SCHEDULE_CACHE = """
+import http.cookiejar
+import json
+import urllib.request
+
+opener = urllib.request.build_opener(
+    urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar())
+)
+base = "http://127.0.0.1:8080/api"
+login = urllib.request.Request(
+    base + "/auth/login",
+    json.dumps({"login": "demo", "password": "demo"}).encode(),
+    {"Content-Type": "application/json"},
+)
+with opener.open(login, timeout=10) as response:
+    if response.status != 200:
+        raise RuntimeError("Demo login failed")
+reset = urllib.request.Request(base + "/_schedule-cache/reset", method="POST")
+with opener.open(reset, timeout=10) as response:
+    if response.status != 204:
+        raise RuntimeError("Schedule cache reset failed")
+    print("Schedule cache cleared, HTTP 204")
+"""
+
 LOAD = Path(__file__).resolve().parent
 ROOT = LOAD.parent
 PROJECT = "sergey_rodionov_dz2"
@@ -159,6 +184,10 @@ def run_stage(args, results):
     if args.mode != "heavy":
         with (LOAD / "fixtures.sql").open() as query, (directory / "fixtures.json").open("x") as output:
             compose(*PSQL, stdin=query, stdout=output)
+    if getattr(args, "clear_schedule_cache", False):
+        with (directory / "cache-reset.txt").open("x") as log:
+            compose("exec", "-T", "app", "python", "-c", RESET_SCHEDULE_CACHE,
+                    stdout=log, stderr=subprocess.STDOUT)
     wait_until_idle(app, db)
     metadata = {
         "project": PROJECT, "mode": args.mode, "offered_rps": args.rate / args.time_unit_seconds if args.mode != "smoke" else None,
@@ -166,6 +195,7 @@ def run_stage(args, results):
         "duration_seconds": args.seconds if args.mode != "smoke" else None,
         "configured_vus": 1 if args.mode == "smoke" else (args.vus or max(20, math.ceil(args.rate / args.time_unit_seconds * 8))),
         "profile_seconds": args.profile,
+        "schedule_cache_reset": getattr(args, "clear_schedule_cache", False),
         "code_head": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
         "git_dirty": bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT, text=True)),
         "app_image": subprocess.check_output(["docker", "inspect", "-f", "{{.Image}}", app], text=True).strip(),
@@ -193,6 +223,7 @@ def run_stage(args, results):
 
 
 def main():
+    global PROJECT, COMPOSE
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("smoke", "mixed", "heavy"))
     parser.add_argument("name", help="New directory name under load/results")
@@ -200,6 +231,9 @@ def main():
     parser.add_argument("--time-unit-seconds", type=int, default=1, help="Interval for --rate requests")
     parser.add_argument("--seconds", type=int, default=30)
     parser.add_argument("--vus", type=int)
+    parser.add_argument("--project", choices=("sergey_rodionov_dz2", "sergey_rodionov_dz3"),
+                        default="sergey_rodionov_dz2")
+    parser.add_argument("--clear-schedule-cache", action="store_true")
     parser.add_argument("--profile", type=int, help="Seconds of py-spy recording during the heavy stage")
     args = parser.parse_args()
     if not args.name or any(char not in "abcdefghijklmnopqrstuvwxyz0123456789-_" for char in args.name):
@@ -208,6 +242,10 @@ def main():
         parser.error("rate, time-unit-seconds, seconds and vus must be positive")
     if args.profile is not None and (args.mode != "heavy" or not 10 <= args.profile <= args.seconds - 10):
         parser.error("profiling is available only in heavy mode and needs 10 s plus 10 s for startup")
+    if args.clear_schedule_cache and args.project != "sergey_rodionov_dz3":
+        parser.error("--clear-schedule-cache requires the dedicated DZ3 project")
+    PROJECT = args.project
+    COMPOSE = ["docker", "compose", "-p", PROJECT, "-f", str(LOAD / "compose.yaml")]
     results = LOAD / "results"
     results.mkdir(exist_ok=True)
     with (results / ".stage.lock").open("a") as lock:

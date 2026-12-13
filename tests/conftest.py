@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 from app.config import settings
 from app.db import engine, get_db, init_db
 from app.main import app
+from app.schedule_cache import schedule_cache
 from app.seed import seed_database
 
 
@@ -24,6 +25,7 @@ def test_engine():
 @pytest.fixture
 def database(test_engine):
     seed_database(test_engine, "small")
+    schedule_cache.clear()
     return test_engine
 
 
