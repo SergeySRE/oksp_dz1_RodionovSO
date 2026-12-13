@@ -1,0 +1,3 @@
+Previous stage left activity. The app container was restarted before the optional 32-VU run.
+ Container sergey_rodionov_dz3-app-1 Restarting 
+ Container sergey_rodionov_dz3-app-1 Started 

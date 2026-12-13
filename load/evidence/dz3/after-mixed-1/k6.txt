@@ -1,0 +1,37 @@
+ Container sergey_rodionov_dz3-k6-run-8a429c45acd2 Creating 
+ Container sergey_rodionov_dz3-k6-run-8a429c45acd2 Created 
+time="2026-12-13T10:29:10Z" level=info msg="sergey_rodionov | WORKING | mixed | 1 req/s | 30s | VUs 20" source=console
+
+     ✓ appointment_detail
+     ✓ appointment_cancel
+     ✓ appointments_list
+     ✓ specialists
+     ✓ free_slots
+     ✓ appointment_create
+     ✓ services
+     ✓ summary
+
+     checks.........................: 100.00% 30 out of 30
+     data_received..................: 220 kB  7.3 kB/s
+     data_sent......................: 6.5 kB  215 B/s
+     http_req_blocked...............: count=31 med=398µs   p(95)=661.1µs  max=1.03ms 
+     http_req_connecting............: count=31 med=292.5µs p(95)=475.55µs max=564µs  
+     http_req_duration..............: count=31 med=45.81ms p(95)=575.83ms max=3.32s  
+       { expected_response:true }...: count=31 med=45.81ms p(95)=575.83ms max=3.32s  
+     ✗ { phase:load }...............: count=30 med=43.95ms p(95)=576.35ms max=3.32s  
+     http_req_failed................: 0.00%   0 out of 31
+     ✓ { phase:load }...............: 0.00%   0 out of 30
+     http_req_receiving.............: count=31 med=173.7µs p(95)=2.87ms   max=5.5ms  
+     http_req_sending...............: count=31 med=65.5µs  p(95)=198.4µs  max=300.2µs
+     http_req_tls_handshaking.......: count=31 med=0s      p(95)=0s       max=0s     
+     http_req_waiting...............: count=31 med=45.61ms p(95)=575.59ms max=3.32s  
+     http_reqs......................: 31      1.029371/s
+     iteration_duration.............: count=30 med=44.81ms p(95)=577.29ms max=3.32s  
+     iterations.....................: 30      0.996166/s
+     load_window_start..............: 1       0.033206/s
+   ✓ operation_errors...............: 0.00%   0 out of 30
+     vus............................: 0       min=0        max=1 
+     vus_max........................: 20      min=20       max=20
+
+time="2026-12-13T10:29:40Z" level=error msg="thresholds on metrics 'http_req_duration{phase:load}' have been crossed"
+

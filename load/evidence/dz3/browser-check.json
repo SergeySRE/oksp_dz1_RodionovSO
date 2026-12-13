@@ -1,0 +1,6 @@
+{
+  "slot": 1,
+  "appointment": 100001,
+  "booking_http": 201,
+  "cancel_http": 200
+}

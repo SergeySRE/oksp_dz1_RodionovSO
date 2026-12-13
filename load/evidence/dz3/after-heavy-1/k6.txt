@@ -1,0 +1,69 @@
+ Container sergey_rodionov_dz3-k6-run-7a37703b8f8f Creating 
+ Container sergey_rodionov_dz3-k6-run-7a37703b8f8f Created 
+time="2026-12-13T10:44:45Z" level=info msg="sergey_rodionov | WORKING | heavy | 1 req/s | 30s | VUs 20" source=console
+time="2026-12-13T10:45:08Z" level=warning msg="Insufficient VUs, reached 20 active VUs and cannot initialize more" executor=constant-arrival-rate scenario=heavy
+time="2026-12-13T10:45:23Z" level=warning msg="Request Failed" error="Get \"http://app:8080/api/summary?date_from=2026-01-01&date_to=2026-12-31\": request timeout"
+time="2026-12-13T10:45:23Z" level=error msg="summary: unexpected HTTP 0; error_code=1050; iteration=8" source=console
+time="2026-12-13T10:45:24Z" level=warning msg="Request Failed" error="Get \"http://app:8080/api/summary?date_from=2026-01-01&date_to=2026-12-31\": request timeout"
+time="2026-12-13T10:45:24Z" level=error msg="summary: unexpected HTTP 0; error_code=1050; iteration=9" source=console
+time="2026-12-13T10:45:25Z" level=warning msg="Request Failed" error="Get \"http://app:8080/api/summary?date_from=2026-01-01&date_to=2026-12-31\": request timeout"
+time="2026-12-13T10:45:25Z" level=error msg="summary: unexpected HTTP 0; error_code=1050; iteration=10" source=console
+time="2026-12-13T10:45:26Z" level=warning msg="Request Failed" error="Get \"http://app:8080/api/summary?date_from=2026-01-01&date_to=2026-12-31\": request timeout"
+time="2026-12-13T10:45:26Z" level=error msg="summary: unexpected HTTP 0; error_code=1050; iteration=11" source=console
+time="2026-12-13T10:45:27Z" level=warning msg="Request Failed" error="Get \"http://app:8080/api/summary?date_from=2026-01-01&date_to=2026-12-31\": request timeout"
+time="2026-12-13T10:45:27Z" level=error msg="summary: unexpected HTTP 0; error_code=1050; iteration=12" source=console
+time="2026-12-13T10:45:28Z" level=warning msg="Request Failed" error="Get \"http://app:8080/api/summary?date_from=2026-01-01&date_to=2026-12-31\": request timeout"
+time="2026-12-13T10:45:28Z" level=error msg="summary: unexpected HTTP 0; error_code=1050; iteration=13" source=console
+time="2026-12-13T10:45:29Z" level=warning msg="Request Failed" error="Get \"http://app:8080/api/summary?date_from=2026-01-01&date_to=2026-12-31\": request timeout"
+time="2026-12-13T10:45:29Z" level=error msg="summary: unexpected HTTP 0; error_code=1050; iteration=14" source=console
+time="2026-12-13T10:45:30Z" level=warning msg="Request Failed" error="Get \"http://app:8080/api/summary?date_from=2026-01-01&date_to=2026-12-31\": request timeout"
+time="2026-12-13T10:45:30Z" level=error msg="summary: unexpected HTTP 0; error_code=1050; iteration=15" source=console
+time="2026-12-13T10:45:31Z" level=warning msg="Request Failed" error="Get \"http://app:8080/api/summary?date_from=2026-01-01&date_to=2026-12-31\": request timeout"
+time="2026-12-13T10:45:31Z" level=error msg="summary: unexpected HTTP 0; error_code=1050; iteration=16" source=console
+time="2026-12-13T10:45:32Z" level=warning msg="Request Failed" error="Get \"http://app:8080/api/summary?date_from=2026-01-01&date_to=2026-12-31\": request timeout"
+time="2026-12-13T10:45:32Z" level=error msg="summary: unexpected HTTP 0; error_code=1050; iteration=17" source=console
+time="2026-12-13T10:45:33Z" level=warning msg="Request Failed" error="Get \"http://app:8080/api/summary?date_from=2026-01-01&date_to=2026-12-31\": request timeout"
+time="2026-12-13T10:45:33Z" level=error msg="summary: unexpected HTTP 0; error_code=1050; iteration=18" source=console
+time="2026-12-13T10:45:34Z" level=warning msg="Request Failed" error="Get \"http://app:8080/api/summary?date_from=2026-01-01&date_to=2026-12-31\": request timeout"
+time="2026-12-13T10:45:34Z" level=error msg="summary: unexpected HTTP 0; error_code=1050; iteration=19" source=console
+time="2026-12-13T10:45:35Z" level=warning msg="Request Failed" error="Get \"http://app:8080/api/summary?date_from=2026-01-01&date_to=2026-12-31\": request timeout"
+time="2026-12-13T10:45:35Z" level=error msg="summary: unexpected HTTP 0; error_code=1050; iteration=20" source=console
+time="2026-12-13T10:45:36Z" level=warning msg="Request Failed" error="Get \"http://app:8080/api/summary?date_from=2026-01-01&date_to=2026-12-31\": request timeout"
+time="2026-12-13T10:45:36Z" level=error msg="summary: unexpected HTTP 0; error_code=1050; iteration=21" source=console
+time="2026-12-13T10:45:37Z" level=warning msg="Request Failed" error="Get \"http://app:8080/api/summary?date_from=2026-01-01&date_to=2026-12-31\": request timeout"
+time="2026-12-13T10:45:37Z" level=error msg="summary: unexpected HTTP 0; error_code=1050; iteration=22" source=console
+time="2026-12-13T10:45:39Z" level=warning msg="Request Failed" error="Get \"http://app:8080/api/summary?date_from=2026-01-01&date_to=2026-12-31\": request timeout"
+time="2026-12-13T10:45:39Z" level=error msg="summary: unexpected HTTP 0; error_code=1050; iteration=23" source=console
+time="2026-12-13T10:45:40Z" level=warning msg="Request Failed" error="Get \"http://app:8080/api/summary?date_from=2026-01-01&date_to=2026-12-31\": request timeout"
+time="2026-12-13T10:45:40Z" level=error msg="summary: unexpected HTTP 0; error_code=1050; iteration=24" source=console
+time="2026-12-13T10:45:42Z" level=warning msg="Request Failed" error="Get \"http://app:8080/api/summary?date_from=2026-01-01&date_to=2026-12-31\": request timeout"
+time="2026-12-13T10:45:42Z" level=error msg="summary: unexpected HTTP 0; error_code=1050; iteration=25" source=console
+
+     ✗ summary
+      ↳  30% — ✓ 8 / ✗ 18
+
+     checks.........................: 30.76% 8 out of 26
+     data_received..................: 219 kB 3.8 kB/s
+     data_sent......................: 5.7 kB 101 B/s
+     dropped_iterations.............: 5      0.087582/s
+     http_req_blocked...............: count=27 med=429.5µs  p(95)=685.24µs max=1.2ms  
+     http_req_connecting............: count=27 med=306.09µs p(95)=566.36µs max=578.3µs
+     http_req_duration..............: count=27 med=29.99s   p(95)=30s      max=30s    
+       { expected_response:true }...: count=9  med=19.71s   p(95)=28.54s   max=29.31s 
+     ✗ { phase:load }...............: count=26 med=30s      p(95)=30s      max=30s    
+     http_req_failed................: 66.66% 18 out of 27
+     ✗ { phase:load }...............: 69.23% 18 out of 26
+     http_req_receiving.............: count=27 med=0s       p(95)=13.19ms  max=26.91ms
+     http_req_sending...............: count=27 med=63.1µs   p(95)=139.2µs  max=217.6µs
+     http_req_tls_handshaking.......: count=27 med=0s       p(95)=0s       max=0s     
+     http_req_waiting...............: count=27 med=29.99s   p(95)=30s      max=30s    
+     http_reqs......................: 27     0.472944/s
+     iteration_duration.............: count=26 med=30s      p(95)=30s      max=30s    
+     iterations.....................: 26     0.455428/s
+     load_window_start..............: 1      0.017516/s
+   ✗ operation_errors...............: 69.23% 18 out of 26
+     vus............................: 1      min=1        max=20
+     vus_max........................: 20     min=20       max=20
+
+time="2026-12-13T10:45:42Z" level=error msg="thresholds on metrics 'http_req_duration{phase:load}, http_req_failed{phase:load}, operation_errors' have been crossed"
+

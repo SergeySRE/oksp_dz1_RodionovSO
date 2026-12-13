@@ -1,0 +1,219 @@
+app-1  | 2026-12-13T10:23:48.088879331Z INFO:     172.29.0.4:42554 - "POST /api/auth/login HTTP/1.1" 200 OK
+app-1  | 2026-12-13T10:23:57.191364608Z INFO:     172.29.0.4:42568 - "GET /api/summary?date_from=2026-01-01&date_to=2026-12-31 HTTP/1.1" 200 OK
+app-1  | 2026-12-13T10:23:59.804675709Z INFO:     172.29.0.4:42574 - "GET /api/summary?date_from=2026-01-01&date_to=2026-12-31 HTTP/1.1" 200 OK
+app-1  | 2026-12-13T10:24:01.486056422Z INFO:     172.29.0.4:42594 - "GET /api/summary?date_from=2026-01-01&date_to=2026-12-31 HTTP/1.1" 200 OK
+app-1  | 2026-12-13T10:24:02.874411634Z INFO:     172.29.0.4:42582 - "GET /api/summary?date_from=2026-01-01&date_to=2026-12-31 HTTP/1.1" 200 OK
+app-1  | 2026-12-13T10:24:33.682769002Z ERROR:    Exception in ASGI application
+app-1  | 2026-12-13T10:24:33.682810602Z Traceback (most recent call last):
+app-1  | 2026-12-13T10:24:33.682814902Z   File "/usr/local/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 403, in run_asgi
+app-1  | 2026-12-13T10:24:33.682817402Z     result = await app(  # type: ignore[func-returns-value]
+app-1  | 2026-12-13T10:24:33.682819402Z              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app-1  | 2026-12-13T10:24:33.682821302Z   File "/usr/local/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__
+app-1  | 2026-12-13T10:24:33.682833102Z     return await self.app(scope, receive, send)
+app-1  | 2026-12-13T10:24:33.682837302Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app-1  | 2026-12-13T10:24:33.682839302Z   File "/usr/local/lib/python3.12/site-packages/fastapi/applications.py", line 1054, in __call__
+app-1  | 2026-12-13T10:24:33.682841402Z     await super().__call__(scope, receive, send)
+app-1  | 2026-12-13T10:24:33.682843202Z   File "/usr/local/lib/python3.12/site-packages/starlette/applications.py", line 112, in __call__
+app-1  | 2026-12-13T10:24:33.682845202Z     await self.middleware_stack(scope, receive, send)
+app-1  | 2026-12-13T10:24:33.682848302Z   File "/usr/local/lib/python3.12/site-packages/starlette/middleware/errors.py", line 187, in __call__
+app-1  | 2026-12-13T10:24:33.682851402Z     raise exc
+app-1  | 2026-12-13T10:24:33.682854202Z   File "/usr/local/lib/python3.12/site-packages/starlette/middleware/errors.py", line 165, in __call__
+app-1  | 2026-12-13T10:24:33.682857202Z     await self.app(scope, receive, _send)
+app-1  | 2026-12-13T10:24:33.682860002Z   File "/project/app/observation.py", line 59, in __call__
+app-1  | 2026-12-13T10:24:33.682863302Z     await self.app(scope, receive, send)
+app-1  | 2026-12-13T10:24:33.682866502Z   File "/usr/local/lib/python3.12/site-packages/starlette/middleware/sessions.py", line 85, in __call__
+app-1  | 2026-12-13T10:24:33.682869402Z     await self.app(scope, receive, send_wrapper)
+app-1  | 2026-12-13T10:24:33.682871402Z   File "/usr/local/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+app-1  | 2026-12-13T10:24:33.682874702Z     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+app-1  | 2026-12-13T10:24:33.682877702Z   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+app-1  | 2026-12-13T10:24:33.682880702Z     raise exc
+app-1  | 2026-12-13T10:24:33.682883602Z   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+app-1  | 2026-12-13T10:24:33.682886702Z     await app(scope, receive, sender)
+app-1  | 2026-12-13T10:24:33.682905302Z   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 714, in __call__
+app-1  | 2026-12-13T10:24:33.682907802Z     await self.middleware_stack(scope, receive, send)
+app-1  | 2026-12-13T10:24:33.682909202Z   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 734, in app
+app-1  | 2026-12-13T10:24:33.682910802Z     await route.handle(scope, receive, send)
+app-1  | 2026-12-13T10:24:33.682914002Z   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 288, in handle
+app-1  | 2026-12-13T10:24:33.682915602Z     await self.app(scope, receive, send)
+app-1  | 2026-12-13T10:24:33.682917002Z   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 76, in app
+app-1  | 2026-12-13T10:24:33.682918602Z     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+app-1  | 2026-12-13T10:24:33.682920102Z   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+app-1  | 2026-12-13T10:24:33.682922602Z     raise exc
+app-1  | 2026-12-13T10:24:33.682924702Z   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+app-1  | 2026-12-13T10:24:33.682927002Z     await app(scope, receive, sender)
+app-1  | 2026-12-13T10:24:33.682929302Z   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+app-1  | 2026-12-13T10:24:33.682931702Z     response = await f(request)
+app-1  | 2026-12-13T10:24:33.682933102Z                ^^^^^^^^^^^^^^^^
+app-1  | 2026-12-13T10:24:33.682934502Z   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 291, in app
+app-1  | 2026-12-13T10:24:33.682936102Z     solved_result = await solve_dependencies(
+app-1  | 2026-12-13T10:24:33.682937902Z                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+app-1  | 2026-12-13T10:24:33.682940202Z   File "/usr/local/lib/python3.12/site-packages/fastapi/dependencies/utils.py", line 640, in solve_dependencies
+app-1  | 2026-12-13T10:24:33.682942402Z     solved = await run_in_threadpool(call, **solved_result.values)
+app-1  | 2026-12-13T10:24:33.682944602Z              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app-1  | 2026-12-13T10:24:33.682946802Z   File "/usr/local/lib/python3.12/site-packages/starlette/concurrency.py", line 37, in run_in_threadpool
+app-1  | 2026-12-13T10:24:33.682949202Z     return await anyio.to_thread.run_sync(func)
+app-1  | 2026-12-13T10:24:33.682951302Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app-1  | 2026-12-13T10:24:33.682953502Z   File "/usr/local/lib/python3.12/site-packages/anyio/to_thread.py", line 65, in run_sync
+app-1  | 2026-12-13T10:24:33.682955902Z     return await get_async_backend().run_sync_in_worker_thread(
+app-1  | 2026-12-13T10:24:33.682958302Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app-1  | 2026-12-13T10:24:33.682960402Z   File "/usr/local/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 2706, in run_sync_in_worker_thread
+app-1  | 2026-12-13T10:24:33.682962602Z     return await future
+app-1  | 2026-12-13T10:24:33.682964902Z            ^^^^^^^^^^^^
+app-1  | 2026-12-13T10:24:33.682979802Z   File "/usr/local/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 1100, in run
+app-1  | 2026-12-13T10:24:33.682981602Z     result = context.run(func, *args)
+app-1  | 2026-12-13T10:24:33.682983102Z              ^^^^^^^^^^^^^^^^^^^^^^^^
+app-1  | 2026-12-13T10:24:33.682984502Z   File "/project/app/auth.py", line 31, in current_user
+app-1  | 2026-12-13T10:24:33.682986002Z     user = db.get(User, user_id) if isinstance(user_id, int) else None
+app-1  | 2026-12-13T10:24:33.682987502Z            ^^^^^^^^^^^^^^^^^^^^^
+app-1  | 2026-12-13T10:24:33.682989302Z   File "/usr/local/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 3694, in get
+app-1  | 2026-12-13T10:24:33.682990902Z     return self._get_impl(
+app-1  | 2026-12-13T10:24:33.682992302Z            ^^^^^^^^^^^^^^^
+app-1  | 2026-12-13T10:24:33.682993702Z   File "/usr/local/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 3874, in _get_impl
+app-1  | 2026-12-13T10:24:33.682995302Z     return db_load_fn(
+app-1  | 2026-12-13T10:24:33.682996602Z            ^^^^^^^^^^^
+app-1  | 2026-12-13T10:24:33.682998002Z   File "/usr/local/lib/python3.12/site-packages/sqlalchemy/orm/loading.py", line 694, in load_on_pk_identity
+app-1  | 2026-12-13T10:24:33.682999602Z     session.execute(
+app-1  | 2026-12-13T10:24:33.683001002Z   File "/usr/local/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2365, in execute
+app-1  | 2026-12-13T10:24:33.683002502Z     return self._execute_internal(
+app-1  | 2026-12-13T10:24:33.683003902Z            ^^^^^^^^^^^^^^^^^^^^^^^
+app-1  | 2026-12-13T10:24:33.683005402Z   File "/usr/local/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2241, in _execute_internal
+app-1  | 2026-12-13T10:24:33.683007002Z     conn = self._connection_for_bind(bind)
+app-1  | 2026-12-13T10:24:33.683008402Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app-1  | 2026-12-13T10:24:33.683009802Z   File "/usr/local/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2110, in _connection_for_bind
+app-1  | 2026-12-13T10:24:33.683011402Z     return trans._connection_for_bind(engine, execution_options)
+app-1  | 2026-12-13T10:24:33.683012902Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app-1  | 2026-12-13T10:24:33.683015302Z   File "<string>", line 2, in _connection_for_bind
+app-1  | 2026-12-13T10:24:33.683018002Z   File "/usr/local/lib/python3.12/site-packages/sqlalchemy/orm/state_changes.py", line 139, in _go
+app-1  | 2026-12-13T10:24:33.683020302Z     ret_value = fn(self, *arg, **kw)
+app-1  | 2026-12-13T10:24:33.683022402Z                 ^^^^^^^^^^^^^^^^^^^^
+app-1  | 2026-12-13T10:24:33.683024602Z   File "/usr/local/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 1189, in _connection_for_bind
+app-1  | 2026-12-13T10:24:33.683026802Z     conn = bind.connect()
+app-1  | 2026-12-13T10:24:33.683028902Z            ^^^^^^^^^^^^^^
+app-1  | 2026-12-13T10:24:33.683030802Z   File "/usr/local/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 3274, in connect
+app-1  | 2026-12-13T10:24:33.683035902Z     return self._connection_cls(self)
+app-1  | 2026-12-13T10:24:33.683038202Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+app-1  | 2026-12-13T10:24:33.683040402Z   File "/usr/local/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 146, in __init__
+app-1  | 2026-12-13T10:24:33.683053702Z     self._dbapi_connection = engine.raw_connection()
+app-1  | 2026-12-13T10:24:33.683057202Z                              ^^^^^^^^^^^^^^^^^^^^^^^
+app-1  | 2026-12-13T10:24:33.683059702Z   File "/usr/local/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 3298, in raw_connection
+app-1  | 2026-12-13T10:24:33.683062402Z     return self.pool.connect()
+app-1  | 2026-12-13T10:24:33.683065002Z            ^^^^^^^^^^^^^^^^^^^
+app-1  | 2026-12-13T10:24:33.683067802Z   File "/usr/local/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 449, in connect
+app-1  | 2026-12-13T10:24:33.683070402Z     return _ConnectionFairy._checkout(self)
+app-1  | 2026-12-13T10:24:33.683072602Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app-1  | 2026-12-13T10:24:33.683074802Z   File "/usr/local/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 1264, in _checkout
+app-1  | 2026-12-13T10:24:33.683076802Z     fairy = _ConnectionRecord.checkout(pool)
+app-1  | 2026-12-13T10:24:33.683078202Z             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app-1  | 2026-12-13T10:24:33.683079602Z   File "/usr/local/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 713, in checkout
+app-1  | 2026-12-13T10:24:33.683081202Z     rec = pool._do_get()
+app-1  | 2026-12-13T10:24:33.683082502Z           ^^^^^^^^^^^^^^
+app-1  | 2026-12-13T10:24:33.683083802Z   File "/usr/local/lib/python3.12/site-packages/sqlalchemy/pool/impl.py", line 168, in _do_get
+app-1  | 2026-12-13T10:24:33.683085402Z     raise exc.TimeoutError(
+app-1  | 2026-12-13T10:24:33.683087802Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)
+app-1  | 2026-12-13T10:24:34.815565688Z ERROR:    Exception in ASGI application
+app-1  | 2026-12-13T10:24:34.815601588Z Traceback (most recent call last):
+app-1  | 2026-12-13T10:24:34.815604588Z   File "/usr/local/lib/python3.12/site-packages/uvicorn/protocols/http/h11_impl.py", line 403, in run_asgi
+app-1  | 2026-12-13T10:24:34.815607788Z     result = await app(  # type: ignore[func-returns-value]
+app-1  | 2026-12-13T10:24:34.815609988Z              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app-1  | 2026-12-13T10:24:34.815612388Z   File "/usr/local/lib/python3.12/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__
+app-1  | 2026-12-13T10:24:34.815614988Z     return await self.app(scope, receive, send)
+app-1  | 2026-12-13T10:24:34.815617188Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app-1  | 2026-12-13T10:24:34.815619388Z   File "/usr/local/lib/python3.12/site-packages/fastapi/applications.py", line 1054, in __call__
+app-1  | 2026-12-13T10:24:34.815621588Z     await super().__call__(scope, receive, send)
+app-1  | 2026-12-13T10:24:34.815623888Z   File "/usr/local/lib/python3.12/site-packages/starlette/applications.py", line 112, in __call__
+app-1  | 2026-12-13T10:24:34.815640688Z     await self.middleware_stack(scope, receive, send)
+app-1  | 2026-12-13T10:24:34.815643288Z   File "/usr/local/lib/python3.12/site-packages/starlette/middleware/errors.py", line 187, in __call__
+app-1  | 2026-12-13T10:24:34.815646488Z     raise exc
+app-1  | 2026-12-13T10:24:34.815648788Z   File "/usr/local/lib/python3.12/site-packages/starlette/middleware/errors.py", line 165, in __call__
+app-1  | 2026-12-13T10:24:34.815651388Z     await self.app(scope, receive, _send)
+app-1  | 2026-12-13T10:24:34.815653688Z   File "/project/app/observation.py", line 59, in __call__
+app-1  | 2026-12-13T10:24:34.815656088Z     await self.app(scope, receive, send)
+app-1  | 2026-12-13T10:24:34.815658488Z   File "/usr/local/lib/python3.12/site-packages/starlette/middleware/sessions.py", line 85, in __call__
+app-1  | 2026-12-13T10:24:34.815661088Z     await self.app(scope, receive, send_wrapper)
+app-1  | 2026-12-13T10:24:34.815663488Z   File "/usr/local/lib/python3.12/site-packages/starlette/middleware/exceptions.py", line 62, in __call__
+app-1  | 2026-12-13T10:24:34.815666088Z     await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+app-1  | 2026-12-13T10:24:34.815668488Z   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+app-1  | 2026-12-13T10:24:34.815671088Z     raise exc
+app-1  | 2026-12-13T10:24:34.815673388Z   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+app-1  | 2026-12-13T10:24:34.815675888Z     await app(scope, receive, sender)
+app-1  | 2026-12-13T10:24:34.815678288Z   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 714, in __call__
+app-1  | 2026-12-13T10:24:34.815680888Z     await self.middleware_stack(scope, receive, send)
+app-1  | 2026-12-13T10:24:34.815683288Z   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 734, in app
+app-1  | 2026-12-13T10:24:34.815685588Z     await route.handle(scope, receive, send)
+app-1  | 2026-12-13T10:24:34.815689188Z   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 288, in handle
+app-1  | 2026-12-13T10:24:34.815691488Z     await self.app(scope, receive, send)
+app-1  | 2026-12-13T10:24:34.815693688Z   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 76, in app
+app-1  | 2026-12-13T10:24:34.815696088Z     await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+app-1  | 2026-12-13T10:24:34.815698488Z   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+app-1  | 2026-12-13T10:24:34.815700988Z     raise exc
+app-1  | 2026-12-13T10:24:34.815703088Z   File "/usr/local/lib/python3.12/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+app-1  | 2026-12-13T10:24:34.815705588Z     await app(scope, receive, sender)
+app-1  | 2026-12-13T10:24:34.815707888Z   File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 73, in app
+app-1  | 2026-12-13T10:24:34.815710488Z     response = await f(request)
+app-1  | 2026-12-13T10:24:34.815715788Z                ^^^^^^^^^^^^^^^^
+app-1  | 2026-12-13T10:24:34.815718188Z   File "/usr/local/lib/python3.12/site-packages/fastapi/routing.py", line 291, in app
+app-1  | 2026-12-13T10:24:34.815720588Z     solved_result = await solve_dependencies(
+app-1  | 2026-12-13T10:24:34.815722788Z                     ^^^^^^^^^^^^^^^^^^^^^^^^^
+app-1  | 2026-12-13T10:24:34.815724988Z   File "/usr/local/lib/python3.12/site-packages/fastapi/dependencies/utils.py", line 640, in solve_dependencies
+app-1  | 2026-12-13T10:24:34.815727288Z     solved = await run_in_threadpool(call, **solved_result.values)
+app-1  | 2026-12-13T10:24:34.815729488Z              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app-1  | 2026-12-13T10:24:34.815731688Z   File "/usr/local/lib/python3.12/site-packages/starlette/concurrency.py", line 37, in run_in_threadpool
+app-1  | 2026-12-13T10:24:34.815737388Z     return await anyio.to_thread.run_sync(func)
+app-1  | 2026-12-13T10:24:34.815739688Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app-1  | 2026-12-13T10:24:34.815742088Z   File "/usr/local/lib/python3.12/site-packages/anyio/to_thread.py", line 65, in run_sync
+app-1  | 2026-12-13T10:24:34.815744588Z     return await get_async_backend().run_sync_in_worker_thread(
+app-1  | 2026-12-13T10:24:34.815746888Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app-1  | 2026-12-13T10:24:34.815749488Z   File "/usr/local/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 2706, in run_sync_in_worker_thread
+app-1  | 2026-12-13T10:24:34.815752088Z     return await future
+app-1  | 2026-12-13T10:24:34.815754488Z            ^^^^^^^^^^^^
+app-1  | 2026-12-13T10:24:34.815756888Z   File "/usr/local/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 1100, in run
+app-1  | 2026-12-13T10:24:34.815759488Z     result = context.run(func, *args)
+app-1  | 2026-12-13T10:24:34.815761888Z              ^^^^^^^^^^^^^^^^^^^^^^^^
+app-1  | 2026-12-13T10:24:34.815764388Z   File "/project/app/auth.py", line 31, in current_user
+app-1  | 2026-12-13T10:24:34.815766988Z     user = db.get(User, user_id) if isinstance(user_id, int) else None
+app-1  | 2026-12-13T10:24:34.815769588Z            ^^^^^^^^^^^^^^^^^^^^^
+app-1  | 2026-12-13T10:24:34.815772488Z   File "/usr/local/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 3694, in get
+app-1  | 2026-12-13T10:24:34.815775288Z     return self._get_impl(
+app-1  | 2026-12-13T10:24:34.815777688Z            ^^^^^^^^^^^^^^^
+app-1  | 2026-12-13T10:24:34.815780088Z   File "/usr/local/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 3874, in _get_impl
+app-1  | 2026-12-13T10:24:34.815782488Z     return db_load_fn(
+app-1  | 2026-12-13T10:24:34.815784588Z            ^^^^^^^^^^^
+app-1  | 2026-12-13T10:24:34.815786688Z   File "/usr/local/lib/python3.12/site-packages/sqlalchemy/orm/loading.py", line 694, in load_on_pk_identity
+app-1  | 2026-12-13T10:24:34.815789088Z     session.execute(
+app-1  | 2026-12-13T10:24:34.815791288Z   File "/usr/local/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2365, in execute
+app-1  | 2026-12-13T10:24:34.815809288Z     return self._execute_internal(
+app-1  | 2026-12-13T10:24:34.815812688Z            ^^^^^^^^^^^^^^^^^^^^^^^
+app-1  | 2026-12-13T10:24:34.815814088Z   File "/usr/local/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2241, in _execute_internal
+app-1  | 2026-12-13T10:24:34.815817288Z     conn = self._connection_for_bind(bind)
+app-1  | 2026-12-13T10:24:34.815819988Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app-1  | 2026-12-13T10:24:34.815821388Z   File "/usr/local/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 2110, in _connection_for_bind
+app-1  | 2026-12-13T10:24:34.815822988Z     return trans._connection_for_bind(engine, execution_options)
+app-1  | 2026-12-13T10:24:34.815824388Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app-1  | 2026-12-13T10:24:34.815825888Z   File "<string>", line 2, in _connection_for_bind
+app-1  | 2026-12-13T10:24:34.815827788Z   File "/usr/local/lib/python3.12/site-packages/sqlalchemy/orm/state_changes.py", line 139, in _go
+app-1  | 2026-12-13T10:24:34.815829388Z     ret_value = fn(self, *arg, **kw)
+app-1  | 2026-12-13T10:24:34.815830788Z                 ^^^^^^^^^^^^^^^^^^^^
+app-1  | 2026-12-13T10:24:34.815832188Z   File "/usr/local/lib/python3.12/site-packages/sqlalchemy/orm/session.py", line 1189, in _connection_for_bind
+app-1  | 2026-12-13T10:24:34.815833788Z     conn = bind.connect()
+app-1  | 2026-12-13T10:24:34.815835188Z            ^^^^^^^^^^^^^^
+app-1  | 2026-12-13T10:24:34.815836588Z   File "/usr/local/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 3274, in connect
+app-1  | 2026-12-13T10:24:34.815838088Z     return self._connection_cls(self)
+app-1  | 2026-12-13T10:24:34.815839488Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+app-1  | 2026-12-13T10:24:34.815840888Z   File "/usr/local/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 146, in __init__
+app-1  | 2026-12-13T10:24:34.815842488Z     self._dbapi_connection = engine.raw_connection()
+app-1  | 2026-12-13T10:24:34.815843888Z                              ^^^^^^^^^^^^^^^^^^^^^^^
+app-1  | 2026-12-13T10:24:34.815845288Z   File "/usr/local/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 3298, in raw_connection
+app-1  | 2026-12-13T10:24:34.815846888Z     return self.pool.connect()
+app-1  | 2026-12-13T10:24:34.815848288Z            ^^^^^^^^^^^^^^^^^^^
+app-1  | 2026-12-13T10:24:34.815851188Z   File "/usr/local/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 449, in connect
+app-1  | 2026-12-13T10:24:34.815852788Z     return _ConnectionFairy._checkout(self)
+app-1  | 2026-12-13T10:24:34.815854188Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app-1  | 2026-12-13T10:24:34.815855588Z   File "/usr/local/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 1264, in _checkout
+app-1  | 2026-12-13T10:24:34.815857188Z     fairy = _ConnectionRecord.checkout(pool)
+app-1  | 2026-12-13T10:24:34.815858588Z             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app-1  | 2026-12-13T10:24:34.815860088Z   File "/usr/local/lib/python3.12/site-packages/sqlalchemy/pool/base.py", line 713, in checkout
+app-1  | 2026-12-13T10:24:34.815863988Z     rec = pool._do_get()
+app-1  | 2026-12-13T10:24:34.815866588Z           ^^^^^^^^^^^^^^
+app-1  | 2026-12-13T10:24:34.815868688Z   File "/usr/local/lib/python3.12/site-packages/sqlalchemy/pool/impl.py", line 168, in _do_get
+app-1  | 2026-12-13T10:24:34.815870988Z     raise exc.TimeoutError(
+app-1  | 2026-12-13T10:24:34.815872988Z sqlalchemy.exc.TimeoutError: QueuePool limit of size 5 overflow 10 reached, connection timed out, timeout 30.00 (Background on this error at: https://sqlalche.me/e/20/3o7r)

@@ -1,0 +1,4 @@
+* -text
+**/k6.txt whitespace=-blank-at-eol,-blank-at-eof
+before-postgres.txt whitespace=-blank-at-eol
+*-prep.txt whitespace=-blank-at-eol

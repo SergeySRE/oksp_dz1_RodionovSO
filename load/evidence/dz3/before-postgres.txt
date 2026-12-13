@@ -1,0 +1,85 @@
+docker compose -p sergey_rodionov_dz3 -f load/compose.yaml logs --no-color --since 2026-12-13T10:04:10.822369+00:00 db
+db-1  | 2026-12-13 10:04:12.583 UTC [1] LOG:  received SIGHUP, reloading configuration files
+db-1  | 2026-12-13 10:04:12.584 UTC [1] LOG:  parameter "log_min_duration_statement" changed to "0"
+db-1  | 2026-12-13 10:04:15.055 UTC [687] LOG:  duration: 0.050 ms  statement: BEGIN
+db-1  | 2026-12-13 10:04:15.056 UTC [687] LOG:  duration: 0.289 ms  statement: select pg_catalog.version()
+db-1  | 2026-12-13 10:04:15.058 UTC [687] LOG:  duration: 0.163 ms  statement: select current_schema()
+db-1  | 2026-12-13 10:04:15.059 UTC [687] LOG:  duration: 0.046 ms  statement: show transaction isolation level
+db-1  | 2026-12-13 10:04:15.059 UTC [687] LOG:  duration: 0.025 ms  statement: show standard_conforming_strings
+db-1  | 2026-12-13 10:04:15.060 UTC [687] LOG:  duration: 0.018 ms  statement: SAVEPOINT "_pg3_1"
+db-1  | 2026-12-13 10:04:15.061 UTC [687] LOG:  duration: 0.937 ms  parse <unnamed>: SELECT
+db-1  | 	    typname AS name, oid, typarray AS array_oid,
+db-1  | 	    oid::regtype::text AS regtype, typdelim AS delimiter
+db-1  | 	FROM pg_type t
+db-1  | 	WHERE t.oid = to_regtype($1)
+db-1  | 	ORDER BY t.oid
+db-1  | 	
+db-1  | 2026-12-13 10:04:15.062 UTC [687] LOG:  duration: 0.500 ms  bind <unnamed>: SELECT
+db-1  | 	    typname AS name, oid, typarray AS array_oid,
+db-1  | 	    oid::regtype::text AS regtype, typdelim AS delimiter
+db-1  | 	FROM pg_type t
+db-1  | 	WHERE t.oid = to_regtype($1)
+db-1  | 	ORDER BY t.oid
+db-1  | 	
+db-1  | 2026-12-13 10:04:15.062 UTC [687] DETAIL:  parameters: $1 = 'hstore'
+db-1  | 2026-12-13 10:04:15.062 UTC [687] LOG:  duration: 0.032 ms  execute <unnamed>: SELECT
+db-1  | 	    typname AS name, oid, typarray AS array_oid,
+db-1  | 	    oid::regtype::text AS regtype, typdelim AS delimiter
+db-1  | 	FROM pg_type t
+db-1  | 	WHERE t.oid = to_regtype($1)
+db-1  | 	ORDER BY t.oid
+db-1  | 	
+db-1  | 2026-12-13 10:04:15.062 UTC [687] DETAIL:  parameters: $1 = 'hstore'
+db-1  | 2026-12-13 10:04:15.062 UTC [687] LOG:  duration: 0.052 ms  statement: RELEASE "_pg3_1"
+db-1  | 2026-12-13 10:04:15.063 UTC [687] LOG:  duration: 0.026 ms  statement: ROLLBACK
+db-1  | 2026-12-13 10:04:15.071 UTC [687] LOG:  duration: 0.042 ms  statement: BEGIN
+db-1  | 2026-12-13 10:04:15.072 UTC [687] LOG:  duration: 0.661 ms  parse <unnamed>: SELECT sergey_rodionov.users.id, sergey_rodionov.users.login, sergey_rodionov.users.password_hash, sergey_rodionov.users.full_name 
+db-1  | 	FROM sergey_rodionov.users 
+db-1  | 	WHERE sergey_rodionov.users.login = $1::VARCHAR
+db-1  | 2026-12-13 10:04:15.072 UTC [687] LOG:  duration: 0.255 ms  bind <unnamed>: SELECT sergey_rodionov.users.id, sergey_rodionov.users.login, sergey_rodionov.users.password_hash, sergey_rodionov.users.full_name 
+db-1  | 	FROM sergey_rodionov.users 
+db-1  | 	WHERE sergey_rodionov.users.login = $1::VARCHAR
+db-1  | 2026-12-13 10:04:15.072 UTC [687] DETAIL:  parameters: $1 = 'demo'
+db-1  | 2026-12-13 10:04:15.072 UTC [687] LOG:  duration: 0.019 ms  execute <unnamed>: SELECT sergey_rodionov.users.id, sergey_rodionov.users.login, sergey_rodionov.users.password_hash, sergey_rodionov.users.full_name 
+db-1  | 	FROM sergey_rodionov.users 
+db-1  | 	WHERE sergey_rodionov.users.login = $1::VARCHAR
+db-1  | 2026-12-13 10:04:15.072 UTC [687] DETAIL:  parameters: $1 = 'demo'
+db-1  | 2026-12-13 10:04:15.246 UTC [687] LOG:  duration: 0.077 ms  statement: ROLLBACK
+db-1  | 2026-12-13 10:04:15.255 UTC [687] LOG:  duration: 0.042 ms  statement: BEGIN
+db-1  | 2026-12-13 10:04:15.256 UTC [687] LOG:  duration: 0.259 ms  parse <unnamed>: SELECT sergey_rodionov.users.id AS sergey_rodionov_users_id, sergey_rodionov.users.login AS sergey_rodionov_users_login, sergey_rodionov.users.password_hash AS sergey_rodionov_users_password_hash, sergey_rodionov.users.full_name AS sergey_rodionov_users_full_name 
+db-1  | 	FROM sergey_rodionov.users 
+db-1  | 	WHERE sergey_rodionov.users.id = $1::BIGINT
+db-1  | 2026-12-13 10:04:15.256 UTC [687] LOG:  duration: 0.128 ms  bind <unnamed>: SELECT sergey_rodionov.users.id AS sergey_rodionov_users_id, sergey_rodionov.users.login AS sergey_rodionov_users_login, sergey_rodionov.users.password_hash AS sergey_rodionov_users_password_hash, sergey_rodionov.users.full_name AS sergey_rodionov_users_full_name 
+db-1  | 	FROM sergey_rodionov.users 
+db-1  | 	WHERE sergey_rodionov.users.id = $1::BIGINT
+db-1  | 2026-12-13 10:04:15.256 UTC [687] DETAIL:  parameters: $1 = '1'
+db-1  | 2026-12-13 10:04:15.256 UTC [687] LOG:  duration: 0.030 ms  execute <unnamed>: SELECT sergey_rodionov.users.id AS sergey_rodionov_users_id, sergey_rodionov.users.login AS sergey_rodionov_users_login, sergey_rodionov.users.password_hash AS sergey_rodionov_users_password_hash, sergey_rodionov.users.full_name AS sergey_rodionov_users_full_name 
+db-1  | 	FROM sergey_rodionov.users 
+db-1  | 	WHERE sergey_rodionov.users.id = $1::BIGINT
+db-1  | 2026-12-13 10:04:15.256 UTC [687] DETAIL:  parameters: $1 = '1'
+db-1  | 2026-12-13 10:04:15.260 UTC [687] LOG:  duration: 0.402 ms  parse <unnamed>: SELECT sergey_rodionov.slots.specialist_id, sergey_rodionov.slots.starts_at, sergey_rodionov.slots.ends_at 
+db-1  | 	FROM sergey_rodionov.slots 
+db-1  | 	WHERE sergey_rodionov.slots.starts_at < $1::TIMESTAMP WITH TIME ZONE AND sergey_rodionov.slots.ends_at > $2::TIMESTAMP WITH TIME ZONE
+db-1  | 2026-12-13 10:04:15.261 UTC [687] LOG:  duration: 0.289 ms  bind <unnamed>: SELECT sergey_rodionov.slots.specialist_id, sergey_rodionov.slots.starts_at, sergey_rodionov.slots.ends_at 
+db-1  | 	FROM sergey_rodionov.slots 
+db-1  | 	WHERE sergey_rodionov.slots.starts_at < $1::TIMESTAMP WITH TIME ZONE AND sergey_rodionov.slots.ends_at > $2::TIMESTAMP WITH TIME ZONE
+db-1  | 2026-12-13 10:04:15.261 UTC [687] DETAIL:  parameters: $1 = '2026-12-31 21:00:00+00', $2 = '2025-12-31 21:00:00+00'
+db-1  | 2026-12-13 10:04:15.610 UTC [687] LOG:  duration: 348.856 ms  execute <unnamed>: SELECT sergey_rodionov.slots.specialist_id, sergey_rodionov.slots.starts_at, sergey_rodionov.slots.ends_at 
+db-1  | 	FROM sergey_rodionov.slots 
+db-1  | 	WHERE sergey_rodionov.slots.starts_at < $1::TIMESTAMP WITH TIME ZONE AND sergey_rodionov.slots.ends_at > $2::TIMESTAMP WITH TIME ZONE
+db-1  | 2026-12-13 10:04:15.610 UTC [687] DETAIL:  parameters: $1 = '2026-12-31 21:00:00+00', $2 = '2025-12-31 21:00:00+00'
+db-1  | 2026-12-13 10:04:17.437 UTC [687] LOG:  duration: 0.193 ms  parse <unnamed>: SELECT sergey_rodionov.appointments.status, sergey_rodionov.slots.specialist_id, sergey_rodionov.slots.starts_at, sergey_rodionov.slots.ends_at 
+db-1  | 	FROM sergey_rodionov.appointments JOIN sergey_rodionov.slots ON sergey_rodionov.appointments.slot_id = sergey_rodionov.slots.id 
+db-1  | 	WHERE sergey_rodionov.slots.starts_at < $1::TIMESTAMP WITH TIME ZONE AND sergey_rodionov.slots.ends_at > $2::TIMESTAMP WITH TIME ZONE
+db-1  | 2026-12-13 10:04:17.437 UTC [687] LOG:  duration: 0.578 ms  bind <unnamed>: SELECT sergey_rodionov.appointments.status, sergey_rodionov.slots.specialist_id, sergey_rodionov.slots.starts_at, sergey_rodionov.slots.ends_at 
+db-1  | 	FROM sergey_rodionov.appointments JOIN sergey_rodionov.slots ON sergey_rodionov.appointments.slot_id = sergey_rodionov.slots.id 
+db-1  | 	WHERE sergey_rodionov.slots.starts_at < $1::TIMESTAMP WITH TIME ZONE AND sergey_rodionov.slots.ends_at > $2::TIMESTAMP WITH TIME ZONE
+db-1  | 2026-12-13 10:04:17.437 UTC [687] DETAIL:  parameters: $1 = '2026-12-31 21:00:00+00', $2 = '2025-12-31 21:00:00+00'
+db-1  | 2026-12-13 10:04:17.655 UTC [687] LOG:  duration: 217.908 ms  execute <unnamed>: SELECT sergey_rodionov.appointments.status, sergey_rodionov.slots.specialist_id, sergey_rodionov.slots.starts_at, sergey_rodionov.slots.ends_at 
+db-1  | 	FROM sergey_rodionov.appointments JOIN sergey_rodionov.slots ON sergey_rodionov.appointments.slot_id = sergey_rodionov.slots.id 
+db-1  | 	WHERE sergey_rodionov.slots.starts_at < $1::TIMESTAMP WITH TIME ZONE AND sergey_rodionov.slots.ends_at > $2::TIMESTAMP WITH TIME ZONE
+db-1  | 2026-12-13 10:04:17.655 UTC [687] DETAIL:  parameters: $1 = '2026-12-31 21:00:00+00', $2 = '2025-12-31 21:00:00+00'
+db-1  | 2026-12-13 10:04:18.461 UTC [687] LOG:  duration: 3.143 ms  statement: SELECT sergey_rodionov.specialists.id, sergey_rodionov.specialists.full_name, sergey_rodionov.specialists.specialization 
+db-1  | 	FROM sergey_rodionov.specialists ORDER BY sergey_rodionov.specialists.id
+db-1  | 2026-12-13 10:04:18.692 UTC [687] LOG:  duration: 0.047 ms  statement: ROLLBACK
+exit: 0

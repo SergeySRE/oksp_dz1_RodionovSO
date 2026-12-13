@@ -1,0 +1,37 @@
+ Container sergey_rodionov_dz3-k6-run-c238a766a273 Creating 
+ Container sergey_rodionov_dz3-k6-run-c238a766a273 Created 
+time="2026-12-13T10:06:58Z" level=info msg="sergey_rodionov | WORKING | mixed | 1 req/s | 30s | VUs 20" source=console
+time="2026-12-13T10:07:28Z" level=error msg="thresholds on metrics 'http_req_duration{phase:load}' have been crossed"
+
+     ✓ appointment_detail
+     ✓ appointment_cancel
+     ✓ appointments_list
+     ✓ specialists
+     ✓ free_slots
+     ✓ appointment_create
+     ✓ services
+     ✓ summary
+
+     checks.........................: 100.00% 31 out of 31
+     data_received..................: 239 kB  7.9 kB/s
+     data_sent......................: 6.6 kB  220 B/s
+     http_req_blocked...............: count=32 med=398µs    p(95)=752.38µs max=1.39ms 
+     http_req_connecting............: count=32 med=286.1µs  p(95)=414.81µs max=671.7µs
+     http_req_duration..............: count=32 med=198.8ms  p(95)=1s       max=3.37s  
+       { expected_response:true }...: count=32 med=198.8ms  p(95)=1s       max=3.37s  
+     ✗ { phase:load }...............: count=31 med=261.93ms p(95)=1.01s    max=3.37s  
+     http_req_failed................: 0.00%   0 out of 32
+     ✓ { phase:load }...............: 0.00%   0 out of 31
+     http_req_receiving.............: count=32 med=173.9µs  p(95)=2.65ms   max=7.39ms 
+     http_req_sending...............: count=32 med=76.25µs  p(95)=146.98µs max=281.3µs
+     http_req_tls_handshaking.......: count=32 med=0s       p(95)=0s       max=0s     
+     http_req_waiting...............: count=32 med=198.43ms p(95)=1s       max=3.37s  
+     http_reqs......................: 32      1.060321/s
+     iteration_duration.............: count=31 med=263.07ms p(95)=1.01s    max=3.37s  
+     iterations.....................: 31      1.027186/s
+     load_window_start..............: 1       0.033135/s
+   ✓ operation_errors...............: 0.00%   0 out of 31
+     vus............................: 0       min=0        max=1 
+     vus_max........................: 20      min=20       max=20
+
+

@@ -1,0 +1,37 @@
+ Container sergey_rodionov_dz3-k6-run-6ee440fbb689 Creating 
+ Container sergey_rodionov_dz3-k6-run-6ee440fbb689 Created 
+time="2026-12-13T10:30:40Z" level=info msg="sergey_rodionov | WORKING | mixed | 0.5 req/s | 240s | VUs 20" source=console
+time="2026-12-13T10:34:40Z" level=error msg="thresholds on metrics 'http_req_duration{phase:load}' have been crossed"
+
+     ✓ appointment_detail
+     ✓ appointment_cancel
+     ✓ appointments_list
+     ✓ specialists
+     ✓ free_slots
+     ✓ appointment_create
+     ✓ services
+     ✓ summary
+
+     checks.........................: 100.00% 120 out of 120
+     data_received..................: 799 kB  3.3 kB/s
+     data_sent......................: 26 kB   107 B/s
+     http_req_blocked...............: count=121 med=388.6µs p(95)=568.9µs  max=1.13ms  
+     http_req_connecting............: count=121 med=278.7µs p(95)=442µs    max=725.3µs 
+     http_req_duration..............: count=121 med=18.92ms p(95)=579.35ms max=3.39s   
+       { expected_response:true }...: count=121 med=18.92ms p(95)=579.35ms max=3.39s   
+     ✗ { phase:load }...............: count=120 med=18.63ms p(95)=580.08ms max=3.39s   
+     http_req_failed................: 0.00%   0 out of 121
+     ✓ { phase:load }...............: 0.00%   0 out of 120
+     http_req_receiving.............: count=121 med=152µs   p(95)=286.8µs  max=5.46ms  
+     http_req_sending...............: count=121 med=83.2µs  p(95)=206.1µs  max=391.79µs
+     http_req_tls_handshaking.......: count=121 med=0s      p(95)=0s       max=0s      
+     http_req_waiting...............: count=121 med=18.76ms p(95)=579.15ms max=3.39s   
+     http_reqs......................: 121     0.503953/s
+     iteration_duration.............: count=120 med=19.43ms p(95)=581.13ms max=3.39s   
+     iterations.....................: 120     0.499788/s
+     load_window_start..............: 1       0.004165/s
+   ✓ operation_errors...............: 0.00%   0 out of 120
+     vus............................: 0       min=0          max=1 
+     vus_max........................: 20      min=20         max=20
+
+

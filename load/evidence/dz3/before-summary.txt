@@ -1,0 +1,3 @@
+docker compose -p sergey_rodionov_dz3 -f load/compose.yaml exec -T app python -
+{"path": "/api/summary?date_from=2026-01-01&date_to=2026-12-31", "status": 200, "ms": 3444.796851, "sql_count": 4, "sql_ms": 576.183476, "sha256": "fd3c1dc8bd4868f61ba216e897e0715ba66a596caab005e9a00f17af6fb0d77a", "total": 100000, "rows": 200, "control": 20000}
+exit: 0

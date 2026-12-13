@@ -1,0 +1,9 @@
+docker compose -p sergey_rodionov_dz3 -f load/compose.yaml exec -T db psql -XAt -v ON_ERROR_STOP=1 -U sergey_rodionov -d sergey_rodionov
+Seq Scan on slots  (cost=0.00..4667.00 rows=199960 width=24) (actual time=0.005..37.397 rows=200000 loops=1)
+  Filter: ((starts_at < '2026-12-31 21:00:00+00'::timestamp with time zone) AND (ends_at > '2025-12-31 21:00:00+00'::timestamp with time zone))
+  Buffers: shared hit=1667
+Planning:
+  Buffers: shared hit=66
+Planning Time: 0.281 ms
+Execution Time: 46.487 ms
+exit: 0

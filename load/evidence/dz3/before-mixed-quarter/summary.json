@@ -1,0 +1,190 @@
+{
+    "metrics": {
+        "http_req_duration{expected_response:true}": {
+            "count": 121,
+            "med": 229.730699,
+            "p(95)": 684.513694,
+            "max": 3186.585092
+        },
+        "vus_max": {
+            "min": 20,
+            "max": 20,
+            "value": 20
+        },
+        "http_req_receiving": {
+            "count": 121,
+            "med": 0.16,
+            "p(95)": 0.281,
+            "max": 0.4633
+        },
+        "http_req_duration": {
+            "max": 3186.585092,
+            "count": 121,
+            "med": 229.730699,
+            "p(95)": 684.513694
+        },
+        "http_req_connecting": {
+            "count": 121,
+            "med": 0.2763,
+            "p(95)": 0.4835,
+            "max": 0.7317
+        },
+        "data_received": {
+            "rate": 1663.1233874221855,
+            "count": 798495
+        },
+        "http_req_failed{phase:load}": {
+            "passes": 0,
+            "fails": 120,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "http_reqs": {
+            "rate": 0.2520215278468675,
+            "count": 121
+        },
+        "http_req_blocked": {
+            "p(95)": 0.6726,
+            "max": 1.0349,
+            "count": 121,
+            "med": 0.3689
+        },
+        "operation_errors": {
+            "passes": 0,
+            "fails": 120,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "data_sent": {
+            "count": 25699,
+            "rate": 53.52645656311279
+        },
+        "http_req_waiting": {
+            "med": 229.513399,
+            "p(95)": 684.230494,
+            "max": 3186.329692,
+            "count": 121
+        },
+        "checks": {
+            "passes": 120,
+            "fails": 0,
+            "value": 1
+        },
+        "http_req_sending": {
+            "max": 0.3653,
+            "count": 121,
+            "med": 0.0808,
+            "p(95)": 0.1804
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 121,
+            "value": 0
+        },
+        "iterations": {
+            "count": 120,
+            "rate": 0.2499387053026785
+        },
+        "vus": {
+            "value": 0,
+            "min": 0,
+            "max": 1
+        },
+        "http_req_duration{phase:load}": {
+            "count": 120,
+            "med": 231.7561495,
+            "p(95)": 685.3670642999999,
+            "max": 3186.585092,
+            "thresholds": {
+                "p(95)<500": true
+            }
+        },
+        "http_req_tls_handshaking": {
+            "count": 121,
+            "med": 0,
+            "p(95)": 0,
+            "max": 0
+        },
+        "iteration_duration": {
+            "p(95)": 686.2629893,
+            "max": 3188.042492,
+            "count": 120,
+            "med": 232.7440495
+        },
+        "load_window_start": {
+            "count": 1,
+            "rate": 0.0020828225441889875
+        }
+    },
+    "setup_data": {
+        "cookie": "eyJ1c2VyX2lkIjogMX0=.ax5vmg.IrT9X77mTdYH6Eh5m6rPjiFoZn0"
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "appointment_detail": {
+                    "passes": 19,
+                    "fails": 0,
+                    "name": "appointment_detail",
+                    "path": "::appointment_detail",
+                    "id": "64e06d4fa778e0d6cde305d366c3ab89"
+                },
+                "appointment_cancel": {
+                    "path": "::appointment_cancel",
+                    "id": "99d7bf1b7cff85d9926d923f06a5e004",
+                    "passes": 5,
+                    "fails": 0,
+                    "name": "appointment_cancel"
+                },
+                "appointments_list": {
+                    "name": "appointments_list",
+                    "path": "::appointments_list",
+                    "id": "860ebae343b1ae38f6aaac5944165ee1",
+                    "passes": 30,
+                    "fails": 0
+                },
+                "specialists": {
+                    "fails": 0,
+                    "name": "specialists",
+                    "path": "::specialists",
+                    "id": "5aeecbd4bd16c27e87c3c82d3dbec364",
+                    "passes": 12
+                },
+                "free_slots": {
+                    "name": "free_slots",
+                    "path": "::free_slots",
+                    "id": "945e3985cd1c4619521cb1e7604213c9",
+                    "passes": 33,
+                    "fails": 0
+                },
+                "appointment_create": {
+                    "name": "appointment_create",
+                    "path": "::appointment_create",
+                    "id": "8ece101d4ebb7425f4c29245ab543cf7",
+                    "passes": 10,
+                    "fails": 0
+                },
+                "services": {
+                    "name": "services",
+                    "path": "::services",
+                    "id": "d44b5a5fd2fe54a98a7cf69279d7597b",
+                    "passes": 10,
+                    "fails": 0
+                },
+                "summary": {
+                    "name": "summary",
+                    "path": "::summary",
+                    "id": "e019be65c62fc94262dbd1ee8081fd17",
+                    "passes": 1,
+                    "fails": 0
+                }
+            }
+    }
+}

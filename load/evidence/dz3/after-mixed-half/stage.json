@@ -1,0 +1,28 @@
+{
+  "project": "sergey_rodionov_dz3",
+  "mode": "mixed",
+  "offered_rps": 0.5,
+  "arrival_rate": 1,
+  "time_unit_seconds": 2,
+  "duration_seconds": 240,
+  "configured_vus": 20,
+  "profile_seconds": null,
+  "schedule_cache_reset": true,
+  "code_head": "d18df756dd430ebec20c5dbef7e4691ee3c69f70",
+  "git_dirty": false,
+  "app_image": "sha256:3b6251ab9bbba009f9ab4164c0b212f51c8760aaa2d06773ad61b24bb0b206e3",
+  "app_command": [
+    "uvicorn",
+    "app.main:app",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8080",
+    "--workers",
+    "1"
+  ],
+  "start_utc": "2026-12-13T10:30:38.991+00:00",
+  "finish_utc": "2026-12-13T10:34:40.336+00:00",
+  "k6_exit_code": 99,
+  "profile_exit_code": null
+}

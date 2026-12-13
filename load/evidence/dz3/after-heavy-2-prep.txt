@@ -1,0 +1,4 @@
+docker compose -p sergey_rodionov_dz3 -f load/compose.yaml restart app
+ Container sergey_rodionov_dz3-app-1 Restarting 
+ Container sergey_rodionov_dz3-app-1 Started 
+exit: 0

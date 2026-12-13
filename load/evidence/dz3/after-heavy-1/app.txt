@@ -1,0 +1,9 @@
+app-1  | 2026-12-13T10:44:45.944916825Z INFO:     172.29.0.4:48736 - "POST /api/auth/login HTTP/1.1" 200 OK
+app-1  | 2026-12-13T10:44:50.533458248Z INFO:     172.29.0.4:48750 - "GET /api/summary?date_from=2026-01-01&date_to=2026-12-31 HTTP/1.1" 200 OK
+app-1  | 2026-12-13T10:44:51.677483294Z INFO:     172.29.0.4:48760 - "GET /api/summary?date_from=2026-01-01&date_to=2026-12-31 HTTP/1.1" 200 OK
+app-1  | 2026-12-13T10:45:00.735462177Z INFO:     172.29.0.4:48770 - "GET /api/summary?date_from=2026-01-01&date_to=2026-12-31 HTTP/1.1" 200 OK
+app-1  | 2026-12-13T10:45:09.449355410Z INFO:     172.29.0.4:48772 - "GET /api/summary?date_from=2026-01-01&date_to=2026-12-31 HTTP/1.1" 200 OK
+app-1  | 2026-12-13T10:45:10.637668128Z INFO:     172.29.0.4:39464 - "GET /api/summary?date_from=2026-01-01&date_to=2026-12-31 HTTP/1.1" 200 OK
+app-1  | 2026-12-13T10:45:12.818302438Z INFO:     172.29.0.4:48784 - "GET /api/summary?date_from=2026-01-01&date_to=2026-12-31 HTTP/1.1" 200 OK
+app-1  | 2026-12-13T10:45:19.332969165Z INFO:     172.29.0.4:39480 - "GET /api/summary?date_from=2026-01-01&date_to=2026-12-31 HTTP/1.1" 200 OK
+app-1  | 2026-12-13T10:45:22.201358026Z INFO:     172.29.0.4:39492 - "GET /api/summary?date_from=2026-01-01&date_to=2026-12-31 HTTP/1.1" 200 OK
