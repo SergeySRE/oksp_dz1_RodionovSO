@@ -1,0 +1,60 @@
+name: sergey_rodionov_scale
+
+x-backend: &backend
+  image: oksp-coursework-scaling:local
+  command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8080", "--workers", "1"]
+  environment:
+    DATABASE_URL: postgresql+psycopg://sergey_rodionov:scale_local_example@db:5432/sergey_rodionov
+    DB_SCHEMA: sergey_rodionov
+    SESSION_SECRET: scale-local-example-shared-by-both-replicas
+    SESSION_HTTPS_ONLY: "false"
+    DEMO_LOGIN: demo
+    DEMO_PASSWORD: demo
+    SCHEDULE_CACHE_ENABLED: "false"
+    SCHEDULE_CACHE_INSPECT: "false"
+  depends_on:
+    db:
+      condition: service_healthy
+
+services:
+  db:
+    image: postgres:16.10-bookworm
+    environment:
+      POSTGRES_DB: sergey_rodionov
+      POSTGRES_USER: sergey_rodionov
+      POSTGRES_PASSWORD: scale_local_example
+    volumes:
+      - scale_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sergey_rodionov -d sergey_rodionov"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  app1:
+    <<: *backend
+    build:
+      context: ..
+  app2:
+    <<: *backend
+    profiles: [two]
+  app:
+    image: nginx@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae
+    environment:
+      NGINX_ENVSUBST_FILTER: "^SCALE_SERVERS$"
+      SCALE_SERVERS: "${SCALE_SERVERS}"
+    volumes:
+      - ./nginx.conf.template:/etc/nginx/templates/default.conf.template:ro
+    depends_on:
+      - app1
+  k6:
+    image: grafana/k6:0.55.0
+    profiles: [tools]
+    volumes:
+      - ../load:/load:ro
+
+networks:
+  default:
+    internal: true
+
+volumes:
+  scale_data:
