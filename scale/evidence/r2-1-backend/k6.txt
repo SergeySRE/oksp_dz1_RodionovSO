@@ -1,0 +1,33 @@
+ Container sergey_rodionov_scale-k6-run-06797a766d52 Creating 
+ Container sergey_rodionov_scale-k6-run-06797a766d52 Created 
+time="2026-12-14T16:42:35Z" level=info msg="sergey_rodionov | WORKING | heavy | 1 req/s | 30s | VUs 20" source=console
+time="2026-12-14T16:43:31Z" level=warning msg="Request Failed" error="Get \"http://app:8080/api/summary?date_from=2026-01-01&date_to=2026-12-31\": request timeout"
+time="2026-12-14T16:43:31Z" level=error msg="summary: unexpected HTTP 0; error_code=1050; iteration=26" source=console
+
+     ✗ summary
+      ↳  96% — ✓ 30 / ✗ 1
+
+     checks.........................: 96.77% 30 out of 31
+     data_received..................: 820 kB 14 kB/s
+     data_sent......................: 6.8 kB 116 B/s
+     http_req_blocked...............: count=32 med=395.5µs  p(95)=618.99µs max=969.9µs
+     http_req_connecting............: count=32 med=287.59µs p(95)=395.13µs max=459.6µs
+     http_req_duration..............: count=32 med=21.11s   p(95)=29.48s   max=30s    
+       { expected_response:true }...: count=31 med=20.85s   p(95)=29.3s    max=29.68s 
+     ✗ { phase:load }...............: count=31 med=21.37s   p(95)=29.49s   max=30s    
+     http_req_failed................: 3.12%  1 out of 32
+     ✗ { phase:load }...............: 3.22%  1 out of 31
+     http_req_receiving.............: count=32 med=164.6µs  p(95)=312.59µs max=405.3µs
+     http_req_sending...............: count=32 med=60.55µs  p(95)=107.36µs max=273.7µs
+     http_req_tls_handshaking.......: count=32 med=0s       p(95)=0s       max=0s     
+     http_req_waiting...............: count=32 med=21.11s   p(95)=29.48s   max=30s    
+     http_reqs......................: 32     0.546295/s
+     iteration_duration.............: count=31 med=21.37s   p(95)=29.5s    max=30s    
+     iterations.....................: 31     0.529224/s
+     load_window_start..............: 1      0.017072/s
+   ✗ operation_errors...............: 3.22%  1 out of 31
+     vus............................: 2      min=1        max=17
+     vus_max........................: 20     min=20       max=20
+
+time="2026-12-14T16:43:33Z" level=error msg="thresholds on metrics 'http_req_duration{phase:load}, http_req_failed{phase:load}, operation_errors' have been crossed"
+

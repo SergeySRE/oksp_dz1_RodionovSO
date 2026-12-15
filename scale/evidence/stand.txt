@@ -1,0 +1,4 @@
+model name	: 11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz
+Docker Server=29.8.0 CPUs=8 MemoryBytes=8155463680
+Docker Compose version v5.5.1
+PostgreSQL 16.10; k6 0.55.0; one Uvicorn worker per replica

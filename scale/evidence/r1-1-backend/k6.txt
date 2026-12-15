@@ -1,0 +1,43 @@
+ Container sergey_rodionov_scale-k6-run-9e8a7faa9f2c Creating 
+ Container sergey_rodionov_scale-k6-run-9e8a7faa9f2c Created 
+time="2026-12-14T16:39:52Z" level=info msg="sergey_rodionov | WORKING | heavy | 1 req/s | 30s | VUs 20" source=console
+time="2026-12-14T16:40:06Z" level=error msg="summary: unexpected HTTP 500; error_code=1500; iteration=6" source=console
+time="2026-12-14T16:40:07Z" level=error msg="summary: unexpected HTTP 502; error_code=1502; iteration=14" source=console
+time="2026-12-14T16:40:21Z" level=error msg="summary: unexpected HTTP 500; error_code=1500; iteration=13" source=console
+time="2026-12-14T16:40:22Z" level=error msg="summary: unexpected HTTP 500; error_code=1500; iteration=15" source=console
+time="2026-12-14T16:40:31Z" level=error msg="summary: unexpected HTTP 500; error_code=1500; iteration=19" source=console
+time="2026-12-14T16:40:31Z" level=error msg="summary: unexpected HTTP 500; error_code=1500; iteration=20" source=console
+time="2026-12-14T16:40:31Z" level=error msg="summary: unexpected HTTP 500; error_code=1500; iteration=21" source=console
+time="2026-12-14T16:40:32Z" level=error msg="summary: unexpected HTTP 500; error_code=1500; iteration=18" source=console
+time="2026-12-14T16:40:44Z" level=warning msg="Request Failed" error="Get \"http://app:8080/api/summary?date_from=2026-01-01&date_to=2026-12-31\": request timeout"
+time="2026-12-14T16:40:44Z" level=error msg="summary: unexpected HTTP 0; error_code=1050; iteration=22" source=console
+time="2026-12-14T16:40:45Z" level=warning msg="Request Failed" error="Get \"http://app:8080/api/summary?date_from=2026-01-01&date_to=2026-12-31\": request timeout"
+time="2026-12-14T16:40:45Z" level=error msg="summary: unexpected HTTP 0; error_code=1050; iteration=23" source=console
+time="2026-12-14T16:40:49Z" level=error msg="thresholds on metrics 'http_req_duration{phase:load}, http_req_failed{phase:load}, operation_errors' have been crossed"
+
+     ✗ summary
+      ↳  66% — ✓ 20 / ✗ 10
+
+     checks.........................: 66.66% 20 out of 30
+     data_received..................: 549 kB 9.5 kB/s
+     data_sent......................: 6.6 kB 115 B/s
+     http_req_blocked...............: count=31 med=406.1µs p(95)=873.65µs max=4.92ms 
+     http_req_connecting............: count=31 med=309µs   p(95)=604.25µs max=1.4ms  
+     http_req_duration..............: count=31 med=19.99s  p(95)=29.92s   max=30s    
+       { expected_response:true }...: count=21 med=21.43s  p(95)=29.62s   max=29.85s 
+     ✗ { phase:load }...............: count=30 med=20.2s   p(95)=29.93s   max=30s    
+     http_req_failed................: 32.25% 10 out of 31
+     ✗ { phase:load }...............: 33.33% 10 out of 30
+     http_req_receiving.............: count=31 med=152.4µs p(95)=237.45µs max=291.8µs
+     http_req_sending...............: count=31 med=65.1µs  p(95)=197.15µs max=1.76ms 
+     http_req_tls_handshaking.......: count=31 med=0s      p(95)=0s       max=0s     
+     http_req_waiting...............: count=31 med=19.99s  p(95)=29.92s   max=30s    
+     http_reqs......................: 31     0.539731/s
+     iteration_duration.............: count=30 med=20.2s   p(95)=29.93s   max=30s    
+     iterations.....................: 30     0.52232/s
+     load_window_start..............: 1      0.017411/s
+   ✗ operation_errors...............: 33.33% 10 out of 30
+     vus............................: 2      min=1        max=18
+     vus_max........................: 20     min=20       max=20
+
+

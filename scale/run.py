@@ -181,6 +181,11 @@ def stage(directory, n, commit):
             stats.terminate()
             stats.wait()
             reader.join()
+    summary_path = directory / "summary.json"
+    if summary_path.exists():
+        summary = json.loads(summary_path.read_text())
+        summary.pop("setup_data", None)  # k6 includes the demo session cookie here.
+        summary_path.write_text(json.dumps(summary, indent=2) + "\n")
     info.update(start_utc=started, finish_utc=utc(), k6_exit_code=result.returncode)
     (directory / "stage.json").write_text(json.dumps(info, indent=2) + "\n")
     (directory / "nginx.txt").write_text(capture("logs", "--no-color", "--since", started, "app") + "\n")

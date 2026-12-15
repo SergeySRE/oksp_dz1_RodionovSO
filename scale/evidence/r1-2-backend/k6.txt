@@ -1,0 +1,30 @@
+ Container sergey_rodionov_scale-k6-run-c33a8f18cbcf Creating 
+ Container sergey_rodionov_scale-k6-run-c33a8f18cbcf Created 
+time="2026-12-14T16:41:18Z" level=info msg="sergey_rodionov | WORKING | heavy | 1 req/s | 30s | VUs 20" source=console
+time="2026-12-14T16:41:57Z" level=error msg="thresholds on metrics 'http_req_duration{phase:load}' have been crossed"
+
+     ✓ summary
+
+     checks.........................: 100.00% 31 out of 31
+     data_received..................: 847 kB  22 kB/s
+     data_sent......................: 6.8 kB  173 B/s
+     http_req_blocked...............: count=32 med=341.99µs p(95)=632.25µs max=834.5µs 
+     http_req_connecting............: count=32 med=244.9µs  p(95)=468.97µs max=529.1µs 
+     http_req_duration..............: count=32 med=5.94s    p(95)=10.59s   max=12.11s  
+       { expected_response:true }...: count=32 med=5.94s    p(95)=10.59s   max=12.11s  
+     ✗ { phase:load }...............: count=31 med=6.31s    p(95)=10.62s   max=12.11s  
+     http_req_failed................: 0.00%   0 out of 32
+     ✓ { phase:load }...............: 0.00%   0 out of 31
+     http_req_receiving.............: count=32 med=155.35µs p(95)=253.72µs max=276.89µs
+     http_req_sending...............: count=32 med=57.15µs  p(95)=127.4µs  max=130.8µs 
+     http_req_tls_handshaking.......: count=32 med=0s       p(95)=0s       max=0s      
+     http_req_waiting...............: count=32 med=5.94s    p(95)=10.59s   max=12.11s  
+     http_reqs......................: 32      0.812144/s
+     iteration_duration.............: count=31 med=6.31s    p(95)=10.62s   max=12.11s  
+     iterations.....................: 31      0.786764/s
+     load_window_start..............: 1       0.025379/s
+   ✓ operation_errors...............: 0.00%   0 out of 31
+     vus............................: 1       min=1        max=8 
+     vus_max........................: 20      min=20       max=20
+
+

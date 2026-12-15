@@ -1,0 +1,19 @@
+{
+  "backends": 2,
+  "commit": "57c9cf8e8024fa76b6474696640d302aeea30664",
+  "rate": 1,
+  "seconds": 30,
+  "vus": 20,
+  "cache_enabled": false,
+  "backend_images": {
+    "app1": "sha256:a453aa6cb06245c64b2ea538cb54ff742c7b6605f8032a9243eb74123851f3d4",
+    "app2": "sha256:a453aa6cb06245c64b2ea538cb54ff742c7b6605f8032a9243eb74123851f3d4"
+  },
+  "backend_ips": {
+    "app1": "192.168.0.4",
+    "app2": "192.168.0.3"
+  },
+  "start_utc": "2026-12-14T16:43:58.463+00:00",
+  "finish_utc": "2026-12-14T16:44:41.574+00:00",
+  "k6_exit_code": 99
+}
